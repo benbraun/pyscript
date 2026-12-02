@@ -22,7 +22,7 @@ from custom_components.pyscript.global_ctx import GlobalContext, GlobalContextMg
 from custom_components.pyscript.state import State
 from custom_components.pyscript.task_functions import TaskFunctions
 
-evalTests = [
+EVAL_TESTS = [
     ["1", 1],
     ["1+1", 2],
     ["1+2*3-2", 5],
@@ -2151,7 +2151,7 @@ async def test_eval(hass):
     TaskFunctions.register_functions()
     DecoratorRegistry.init(hass)
 
-    for test_data in evalTests:
+    for test_data in EVAL_TESTS:
         await run_one_test(test_data)
     await Function.waiter_sync()
     await Function.waiter_stop()
@@ -2169,7 +2169,7 @@ class ED:
     end_col_offset: int = 0
 
 
-evalTestsExceptions = [
+EVAL_TESTS_EXCEPTIONS = [
     [None, ED(TypeError, "compile() arg 1 must be a string, bytes or AST object")],
     ["1+", ED(SyntaxError, "invalid syntax (test, line 1)", col_offset=2, end_col_offset=3)],
     ["1+'x'", ED(TypeError, "unsupported operand type(s) for +: 'int' and 'str'", end_col_offset=5)],
@@ -2533,7 +2533,7 @@ async def test_eval_exceptions(hass):
     State.register_functions()
     TaskFunctions.register_functions()
 
-    for test_data in evalTestsExceptions:
+    for test_data in EVAL_TESTS_EXCEPTIONS:
         await run_one_test_exception(test_data)
     await Function.waiter_sync()
     await Function.waiter_stop()
@@ -2933,7 +2933,7 @@ def try_call(func):
 # each entry is a list of scripts and the value of "result" in the last one, which
 # is what CPython gives; the scripts share one fresh copy of the GLOBAL_MOD_SOURCE module
 #
-globalNameTests = [
+GLOBAL_NAME_TESTS = [
     [
         [
             GLOBAL_BASE_SOURCE
@@ -3839,7 +3839,7 @@ async def test_global_names_match_python(hass):
     State.register_functions()
     DecoratorRegistry.init(hass)
 
-    for sources, expect in globalNameTests:
+    for sources, expect in GLOBAL_NAME_TESTS:
         assert run_global_name_test_python(sources) == expect, sources[-1]
         assert await run_global_name_test(sources) == expect, sources[-1]
     await Function.waiter_sync()

@@ -103,7 +103,7 @@ async def send(
         await zmq_sock.send_multipart(parts)
 
 
-IO_pub_msgs = {}
+IO_PUB_MSGS = {}
 
 PORT_NAMES = ["hb_port", "stdin_port", "shell_port", "iopub_port", "control_port"]
 
@@ -210,15 +210,15 @@ async def get_iopub_msg(sock, msg_types):
     """Get next iopub message of a particular type, and queue others."""
     msg_types = {msg_types} if not isinstance(msg_types, set) else msg_types
     for msg_type in msg_types:
-        if msg_type in IO_pub_msgs and len(IO_pub_msgs[msg_type]) > 0:
-            return IO_pub_msgs[msg_type].pop(0)
+        if msg_type in IO_PUB_MSGS and len(IO_PUB_MSGS[msg_type]) > 0:
+            return IO_PUB_MSGS[msg_type].pop(0)
     while True:
         msg = deserialize_wire_msg(await sock["iopub_port"].recv_multipart())
         if msg["header"]["msg_type"] in msg_types:
             return msg
-        if msg["header"]["msg_type"] not in IO_pub_msgs:
-            IO_pub_msgs[msg["header"]["msg_type"]] = []
-        IO_pub_msgs[msg["header"]["msg_type"]].append(msg)
+        if msg["header"]["msg_type"] not in IO_PUB_MSGS:
+            IO_PUB_MSGS[msg["header"]["msg_type"]] = []
+        IO_PUB_MSGS[msg["header"]["msg_type"]].append(msg)
 
 
 async def shell_msg(sock, msg_type, msg_content, execute=False):

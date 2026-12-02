@@ -8,7 +8,7 @@ import pytest
 from custom_components.pyscript.decorators.timing import TrigTime
 from custom_components.pyscript.function import Function
 
-parseDateTimeTests = [
+PARSE_DATE_TIME_TESTS = [
     ["2019/9/12 13:45", 0, dt(2019, 9, 12, 13, 45, 0, 0)],
     ["9/12 13:45", 0, dt(2019, 9, 12, 13, 45, 0, 0)],
     ["2019/9/12 13:45:23", 0, dt(2019, 9, 12, 13, 45, 23, 0)],
@@ -87,7 +87,7 @@ async def test_parse_date_time(hass, caplog):
     with (
         patch("homeassistant.util.dt.utcnow", return_value=now),
     ):
-        for test_data in parseDateTimeTests:
+        for test_data in PARSE_DATE_TIME_TESTS:
             spec, date_offset, expect = test_data
             out, _ = await TrigTime.parse_date_time(spec, date_offset, now, now)
             assert out == expect
@@ -96,7 +96,7 @@ async def test_parse_date_time(hass, caplog):
     await Function.reaper_stop()
 
 
-parseDateTimeTestsDayNames = [
+PARSE_DATE_TIME_TESTS_DAY_NAMES = [
     ["thu", 0, dt(2019, 9, 5, 0, 0, 0, 0)],
     ["fri noon", 0, dt(2019, 9, 6, 12, 0, 0, 0)],
     ["sunday", 0, dt(2019, 9, 8, 0, 0, 0, 0)],
@@ -126,7 +126,7 @@ async def test_parse_date_time_day_names(hass, caplog):
     with (
         patch("homeassistant.util.dt.utcnow", return_value=now),
     ):
-        for test_data in parseDateTimeTestsDayNames:
+        for test_data in PARSE_DATE_TIME_TESTS_DAY_NAMES:
             spec, date_offset, expect = test_data
             out, _ = await TrigTime.parse_date_time(spec, date_offset, now, now)
             assert out == expect
@@ -218,7 +218,7 @@ async def test_timer_active_check(hass, spec, now, expected):
     await Function.reaper_stop()
 
 
-timerTriggerNextTests = [
+TIMER_TRIGGER_NEXT_TESTS = [
     [["once(2019/9/1 8:00)"], [None]],
     [["once(2019/9/1 15:00)"], [dt(2019, 9, 1, 15, 0, 0, 0)]],
     [["once(15:00)"], [dt(2019, 9, 1, 15, 0, 0, 0)]],
@@ -513,7 +513,7 @@ async def test_timer_trigger_next(hass):
     Function.init(hass)
     TrigTime.init(hass)
 
-    for test_data in timerTriggerNextTests:
+    for test_data in TIMER_TRIGGER_NEXT_TESTS:
         startup_time = now = dt(2019, 9, 1, 13, 0, 0, 100000)
         spec, expect_seq = test_data
         for expect in expect_seq:
@@ -527,7 +527,7 @@ async def test_timer_trigger_next(hass):
     await Function.reaper_stop()
 
 
-timerTriggerNextTestsMonthRollover = [
+TIMER_TRIGGER_NEXT_TESTS_MONTH_ROLLOVER = [
     [
         # 1pm every day
         "cron(0 13 * * *)",
@@ -629,7 +629,7 @@ async def test_timer_trigger_next_month_rollover(hass):
     Function.init(hass)
     TrigTime.init(hass)
 
-    for test_data in timerTriggerNextTestsMonthRollover:
+    for test_data in TIMER_TRIGGER_NEXT_TESTS_MONTH_ROLLOVER:
         startup_time = now = dt(2020, 6, 30, 13, 0, 0, 100000)
         spec, expect_seq = test_data
         for expect in expect_seq:
@@ -643,7 +643,7 @@ async def test_timer_trigger_next_month_rollover(hass):
     await Function.reaper_stop()
 
 
-timerTriggerDSTNextTests = [
+TIMER_TRIGGER_DST_NEXT_TESTS = [
     [
         ["cron(0 0 * * *)"],
         [
@@ -699,7 +699,7 @@ async def test_timer_trigger_dst_next(hass):
     Function.init(hass)
     TrigTime.init(hass)
 
-    for test_data in timerTriggerDSTNextTests:
+    for test_data in TIMER_TRIGGER_DST_NEXT_TESTS:
         startup_time = now = dt(2019, 11, 3, 0, 0, 0, 0)
         spec, expect_seq = test_data
         for expect in expect_seq:
